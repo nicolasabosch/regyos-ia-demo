@@ -2,6 +2,8 @@
 
 Base de conocimiento de documentos regulatorios en SQL Server 2025, para hacerle preguntas con IA. Este proyecto usa **solo datos públicos de la AEMPS**.
 
+Fuente de los documentos y datos de medicamentos: [AEMPS, CIMA](https://cima.aemps.es). La fecha y el origen de cada ficha están en `demo_aemps.csv`. Los trámites son ficticios.
+
 **No cargar acá datos ni documentos de ningún cliente.**
 
 - **`demo.py`** crea los datos de la demo: productos, documentos y trámites.
@@ -27,6 +29,16 @@ ollama pull qwen3-embedding:0.6b
 - **Reales (AEMPS):** productos, composición, presentaciones, laboratorios titulares y fichas.
 - **Ficticios:** los trámites y el vencimiento de cada registro. Uno en España por producto y, cada cinco, otro en México.
 - La AEMPS permite reproducir su contenido citando el origen y la fecha del documento. **Antes de un uso comercial, confirmarlo con la AEMPS.**
+
+### Restaurar la base ya vectorizada
+
+En vez de `demo.py` y `cargar.py`: la carpeta `respaldo` trae las dos bases con las 50 fichas ya cargadas. Necesita SQL Server 2025. Clonar el proyecto en `C:\Proyectos\regyos-ia-demo` (o cambiar la línea `:setvar Carpeta` de `restaurar.sql`) y ejecutar:
+
+```powershell
+sqlcmd -S "localhost\SQL2025" -E -b -f 65001 -i respaldo\restaurar.sql
+```
+
+Ollama sigue haciendo falta, para el vector de cada pregunta.
 
 ## 2. Pegar la clave de Qwen
 
