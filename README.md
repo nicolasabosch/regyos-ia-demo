@@ -30,15 +30,15 @@ ollama pull qwen3-embedding:0.6b
 - **Ficticios:** los trámites y el vencimiento de cada registro. Uno en España por producto y, cada cinco, otro en México.
 - La AEMPS permite reproducir su contenido citando el origen y la fecha del documento. **Antes de un uso comercial, confirmarlo con la AEMPS.**
 
-### Restaurar la base ya vectorizada
+### Crear la base ya vectorizada
 
-En vez de `demo.py` y `cargar.py`: la carpeta `respaldo` trae las dos bases con las 50 fichas ya cargadas. Necesita SQL Server 2025. Clonar el proyecto en `C:\Proyectos\regyos-ia-demo` (o cambiar la línea `:setvar Carpeta` de `restaurar.sql`) y ejecutar:
+En vez de `demo.py` y `cargar.py`: `respaldo/base_completa.sql` crea las dos bases con las 50 fichas y sus vectores. Necesita SQL Server 2025.
 
 ```powershell
-sqlcmd -S "localhost\SQL2025" -E -b -f 65001 -i respaldo\restaurar.sql
+sqlcmd -S "localhost\SQL2025" -E -b -x -f 65001 -i respaldo\base_completa.sql
 ```
 
-Ollama sigue haciendo falta, para el vector de cada pregunta.
+Ollama sigue haciendo falta, para el vector de cada pregunta. Como alternativa, `respaldo/restaurar.sql` restaura los `.bak` de la misma carpeta.
 
 ## 2. Pegar la clave de Qwen
 
