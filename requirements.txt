@@ -1,0 +1,5 @@
+openai
+pyodbc
+pypdf
+python-docx
+python-dotenv
